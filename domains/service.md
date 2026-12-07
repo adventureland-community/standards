@@ -1,7 +1,7 @@
 # Domain: `service`
 
-**Version:** `1.0.0`  
-**Status:** Stable  
+**Version:** `0.1.0`  
+**Status:** Draft  
 **Requires:** [ALS1](../ALS1-CM_Protocol.md)
 
 ## Overview

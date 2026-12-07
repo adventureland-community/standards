@@ -8,7 +8,7 @@ Inspired by [screepers/screepers-standards](https://github.com/screepers/screepe
 
 | Standard | Version | Status | Summary |
 | --- | --- | --- | --- |
-| [ALS1: CM Protocol](ALS1-CM_Protocol.md) | `1.0.0` | Stable | Base `send_cm` envelope (`proto: "albp"`), `meta` handshake, versioning, and safety rules |
+| [ALS1: CM Protocol](ALS1-CM_Protocol.md) | `0.1.0` | Draft | Base `send_cm` envelope (`proto: "albp"`), `meta` handshake, versioning, and safety rules |
 | [ALS2: Service Registry](ALS2-Service_Registry.md) | `0.1.0` | Draft | GitHub PR-based `registry/` directory and `index.json` format for bot discovery |
 
 ## Domains (`domains/`)
@@ -17,7 +17,7 @@ Each domain is an independent, opt-in protocol riding on top of `ALS1`. Bots adv
 
 | Domain | File | Version | Status | Summary |
 | --- | --- | --- | --- | --- |
-| `service` | [domains/service.md](domains/service.md) | `1.0.0` | Stable | Metered/paid service catalog, subscription, gold payment, and lease lifecycle |
+| `service` | [domains/service.md](domains/service.md) | `0.1.0` | Draft | Metered/paid service catalog, subscription, gold payment, and lease lifecycle |
 | `info` | [domains/info.md](domains/info.md) | `0.1.0` | Draft | Real-time character position (`pos`) and live posted trades (`trades`) |
 | `trade` | [domains/trade.md](domains/trade.md) | `0.1.0` | Draft | Merchant meetup coordination |
 | `teleport` | [domains/teleport.md](domains/teleport.md) | `0.1.0` | Draft | Mage `magiport` requests |

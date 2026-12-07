@@ -1,7 +1,7 @@
 # ALS1: CM Protocol (ALBP)
 
-**Version:** `1.0.0`  
-**Status:** Stable  
+**Version:** `0.1.0`  
+**Status:** Draft  
 **Domain:** `meta`
 
 ## Overview
