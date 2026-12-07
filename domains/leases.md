@@ -1,4 +1,4 @@
-# Domain: `service`
+# Domain: `leases`
 
 **Version:** `0.1.0`  
 **Status:** Draft  
@@ -6,15 +6,17 @@
 
 ## Overview
 
-Standardizes advertising, subscribing to, and metering paid or capacity-limited bot services (e.g. farm party slots, hired utility characters, paid mage TPs).
+Standardizes advertising, subscribing to, and metering **time-based** bot services (e.g. paid farm party slots, hired utility characters).
+
+For flat-fee one-shot services, see [`payments`](payments.md).
 
 ## Operations
 
 | `op` | Direction | Required fields | Notes |
 | --- | --- | --- | --- |
-| `catalog` | client asks **or** server pushes | *(none on request)* | Server replies with catalog body |
+| `catalog` | client asks **or** server pushes | *(none on request)* | Server replies with available lease offers |
 | `subscribe` | client → provider | `sid`, `payer`, `consumer` | Optional `intent_ms`. Does **not** move gold |
-| `status` | provider → client | `sid`, `phase` (`"pending"` \| `"active"`) | Includes `pay_to`, `host`, `lease` when active |
+| `status` | provider → client | `sid`, `phase` (`"pending"` \| `"active"`) | Includes `pay_to`, `host`, and `lease` when active |
 | `warn` | provider → client | `sid`, `remaining_ms` | Sent before lease expiry |
 | `end` | provider → client | `sid`, `reason` | Sent when lease ends/expires |
 
@@ -22,21 +24,21 @@ Rejects use `meta.nack` only.
 
 ## Flow
 
-1. `meta.hello` → `meta.capabilities` (includes `"service"`)
-2. `service.catalog` → catalog reply
-3. `service.subscribe` → `service.status` (`phase: "pending"`)
+1. `meta.hello` → `meta.capabilities` (includes `"leases"`)
+2. `leases.catalog` → catalog reply
+3. `leases.subscribe` → `leases.status` (`phase: "pending"`)
 4. Buyer sends gold: `send_gold(roles.pay_to, amount)`
-5. Provider replies `service.status` (`phase: "active"`) + fulfills (e.g. native `send_party_invite(consumer)`)
-6. Provider sends `service.warn` before expiry, then `service.end` when done.
+5. Provider replies `leases.status` (`phase: "active"`) and begins fulfillment in the relevant domain (e.g. [`party`](party.md))
+6. Provider sends `leases.warn` before expiry, then `leases.end` when done.
 
 ## Catalog Body Example
 
 ```js
 {
-  proto: "albp", v: 1, domain: "service", op: "catalog", id: "2",
+  proto: "albp", v: 1, domain: "leases", op: "catalog", id: "2",
   provider: "FarmHost",
   roles: { pay_to: "MerchBot", host: "FarmHost" },
-  services: [{
+  offers: [{
     sid: "party.bscorp",
     kind: "party_time",
     title: "Bscorp farm party slot",
@@ -54,6 +56,5 @@ Rejects use `meta.nack` only.
 
 - Gold counts only after a matching `subscribe` within `pending_window_ms` (default 120s).
 - `payer` may differ from `consumer`.
-- Lease starts on gold receipt; same `payer` can top up an active lease.
+- Lease starts on gold receipt; the same `payer` can top up an active lease.
 - Disconnects do not pause the lease timer; provider aborts send `end` (no auto-refund).
-- Party admission uses native `send_party_invite` / `accept_party_invite` gated by the local active lease.

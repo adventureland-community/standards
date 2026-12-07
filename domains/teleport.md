@@ -6,7 +6,7 @@
 
 ## Overview
 
-Standardizes requesting a mage `magiport`. Can be free (public/allies) or paired with [`service`](service.md) for paid teleports.
+Standardizes requesting a mage `magiport`. Can be free (public/allies) or paired with [`payments`](payments.md) for paid teleports.
 
 ## Operations
 

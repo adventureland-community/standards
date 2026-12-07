@@ -17,7 +17,8 @@ Each domain is an independent, opt-in protocol riding on top of `ALS1`. Bots adv
 
 | Domain | File | Version | Status | Summary |
 | --- | --- | --- | --- | --- |
-| `service` | [domains/service.md](domains/service.md) | `0.1.0` | Draft | Metered/paid service catalog, subscription, gold payment, and lease lifecycle |
+| `payments` | [domains/payments.md](domains/payments.md) | `0.1.0` | Draft | One-shot gold quotes, invoices, and payment confirmation |
+| `leases` | [domains/leases.md](domains/leases.md) | `0.1.0` | Draft | Time-metered service catalogs, subscriptions, and lease lifecycle |
 | `info` | [domains/info.md](domains/info.md) | `0.1.0` | Draft | Real-time character position (`pos`) and live posted trades (`trades`) |
 | `trade` | [domains/trade.md](domains/trade.md) | `0.1.0` | Draft | Merchant meetup coordination |
 | `teleport` | [domains/teleport.md](domains/teleport.md) | `0.1.0` | Draft | Mage `magiport` requests |
