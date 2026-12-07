@@ -37,6 +37,13 @@ Each domain is an independent, opt-in protocol riding on top of `ALS1`. Bots adv
   - **Major:** breaking wire changes.
 - **Experimental domains:** Prefix unmerged/private domains with `x-` (e.g. `x-alice-auction`) until registered via PR.
 
+## Quick Start (Examples & Types)
+
+- **In-game JS (copy-paste into CODE):**
+  - [examples/js/albp-responder.js](examples/js/albp-responder.js) — answers `meta.hello`, `info.pos`, and `info.trades` with per-sender rate limiting.
+  - [examples/js/albp-client.js](examples/js/albp-client.js) — queries ALBP peers and optionally fetches `registry/index.json`.
+- **TypeScript:** [types/albp.d.ts](types/albp.d.ts) — discriminated unions for `ALS1`, domains, and `ALS2` registry manifests.
+
 ## Contributing
 
 1. **Register your bot/services:** Open a PR adding `registry/players/<handle>.json` (see [registry/README.md](registry/README.md)).
