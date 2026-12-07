@@ -65,7 +65,7 @@ export interface InfoTradeSlot {
 }
 
 export interface InfoTradesRequest extends AlbpEnvelope<"info", "trades"> {
-  filter?: { side?: "buy" | "sell"; item?: string };
+  filter?: { kind?: "buy" | "sell" | "giveaway"; item?: string };
 }
 
 export interface InfoTradesReply extends AlbpEnvelope<"info", "trades"> {

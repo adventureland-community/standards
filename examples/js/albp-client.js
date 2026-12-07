@@ -46,7 +46,7 @@ function albpRequest(target, domain, op, payload = {}, timeoutMs = 5000) {
 //   const caps = await albpRequest(name, "meta", "hello");
 //   if (caps.domains.includes("info")) {
 //     const pos = await albpRequest(name, "info", "pos");
-//     const trades = await albpRequest(name, "info", "trades", { filter: { side: "sell" } });
+//     const trades = await albpRequest(name, "info", "trades", { filter: { kind: "sell" } });
 //     game_log(`${name} at ${pos.map} (${pos.x}, ${pos.y}) — ${Object.keys(trades.slots).length} sells`);
 //   }
 // }

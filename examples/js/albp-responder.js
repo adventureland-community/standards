@@ -10,8 +10,8 @@ function getTradeSlots(filter) {
   const slots = {};
   for (const [slot, item] of Object.entries(character.slots || {})) {
     if (!slot.startsWith("trade") || !item) continue;
-    if (filter?.side === "buy" && !item.b) continue;
-    if (filter?.side === "sell" && item.b) continue;
+    const kind = item.giveaway ? "giveaway" : item.b ? "buy" : "sell";
+    if (filter?.kind && kind !== filter.kind) continue;
     if (filter?.item && item.name !== filter.item) continue;
     slots[slot] = item; // preserve full native AL trade slot object (p, stat_type, rid, giveaway, etc.)
   }

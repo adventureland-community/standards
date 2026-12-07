@@ -36,7 +36,7 @@ Real-time, on-demand queries for character position and posted trade slots—use
 ```js
 {
   proto: "albp", v: 1, domain: "info", op: "trades", id: "2",
-  filter?: { side?: "buy" | "sell", item?: string }
+  filter?: { kind?: "buy" | "sell" | "giveaway", item?: string }
 }
 ```
 
