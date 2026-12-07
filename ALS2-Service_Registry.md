@@ -9,11 +9,11 @@ Unlike Screeps (which has readable public memory segments), Adventure Land has n
 
 - **Optional:** Bots do not need to be in the registry to use ALS1/ALBP.
 - **Live CM is the source of truth:** The registry is only a discovery hint for who implements what. Always verify online status, supported domains (`meta.hello` → `meta.capabilities`), and live state (positions, trades, availability) directly in-game via `send_cm`.
-- **One file per player:** Each player commits their own `registry/<handle>.json` file, making updates a simple single-file PR with no merge conflicts.
+- **One file per player:** Each player commits their own `registry/players/<handle>.json` file, making updates a simple single-file PR with no merge conflicts.
 
 Bots can fetch the compiled `registry/index.json` over HTTP to discover peers.
 
-## Provider Manifest (`registry/<handle>.json`)
+## Provider Manifest (`registry/players/<handle>.json`)
 
 Validated against [registry/schema.json](registry/schema.json):
 

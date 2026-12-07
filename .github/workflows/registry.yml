@@ -8,8 +8,7 @@ on:
     branches:
       - main
     paths:
-      - "registry/*.json"
-      - "!registry/index.json"
+      - "registry/players/*.json"
 
 jobs:
   validate-and-build:
@@ -28,9 +27,9 @@ jobs:
           node -e '
             const fs = require("fs");
             const path = require("path");
-            const dir = "registry";
+            const dir = "registry/players";
             const files = fs.readdirSync(dir)
-              .filter(f => f.endsWith(".json") && f !== "schema.json" && f !== "index.json")
+              .filter(f => f.endsWith(".json"))
               .sort();
 
             const providers = [];
@@ -46,7 +45,7 @@ jobs:
             }
 
             const index = { generated_at: new Date().toISOString(), providers };
-            fs.writeFileSync(path.join(dir, "index.json"), JSON.stringify(index, null, 2) + "\n");
+            fs.writeFileSync("registry/index.json", JSON.stringify(index, null, 2) + "\n");
             console.log(`Validated ${providers.length} provider(s).`);
           '
 

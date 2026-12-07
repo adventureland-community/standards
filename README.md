@@ -38,5 +38,5 @@ Each domain is an independent, opt-in protocol riding on top of `ALS1`. Bots adv
 
 ## Contributing
 
-1. **Register your bot/services:** Open a PR adding `registry/<handle>.json` (see [registry/README.md](registry/README.md)).
+1. **Register your bot/services:** Open a PR adding `registry/players/<handle>.json` (see [registry/README.md](registry/README.md)).
 2. **Propose a domain:** Open a PR adding `domains/<name>.md` with `Status: Draft`.
