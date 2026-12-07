@@ -1,23 +1,24 @@
-# ALBP-01: Envelope & Meta Domain
+# ALS1: CM Protocol (ALBP)
 
-**Status:** Stable (v1)  
+**Version:** `1.0.0`  
+**Status:** Stable  
 **Domain:** `meta`
 
 ## Overview
 
-ALBP (Adventure Land Bot Protocol) is a convention for **public** bot-to-bot `send_cm` messages. Private/internal squad traffic can continue using any format (e.g. `{ type: "..." }`) without colliding with ALBP.
+ALS1 defines the base envelope and `meta` handshake for **public** bot-to-bot `send_cm` traffic in Adventure Land (codename **ALBP**). Private/internal squad traffic can use any other format (e.g. `{ type: "..." }`) without colliding.
 
 ## Envelope
 
-Every ALBP message is a JSON object with:
+Every ALBP message is a JSON object:
 
 ```js
 {
   proto: "albp",
   v: 1,
-  domain: "meta" | "info" | "service" | string,
+  domain: "meta" | string,
   op: string,
-  id?: string,
+  id?: string
   // ...op-specific payload
 }
 ```
@@ -27,8 +28,8 @@ Every ALBP message is a JSON object with:
 - **Ignore non-ALBP:** If `message?.proto !== "albp"`, ignore it.
 - **Version check:** If `v !== 1`, reply with `meta.nack` (`reason: "unsupported_version"`) or ignore.
 - **Unknown domain / op:** Ignore (or reply `meta.nack` with `unknown_op`).
-- **Correlation:** If the request includes `id`, echo `id` on the reply.
-- **Identity:** Rely on AL's server-authenticated `e.name` for sender identity; never trust a spoofed sender field in the payload.
+- **Correlation:** If a request includes `id`, echo `id` on the reply.
+- **Identity:** Always use Adventure Land's server-authenticated `e.name` as the sender; never trust a spoofed sender field in the payload.
 - **Security:** Never `eval` CM payloads. Rate-limit strangers.
 
 ## `meta` Operations
@@ -43,6 +44,7 @@ Every ALBP message is a JSON object with:
 
 `unsupported_version` | `busy` | `unknown_op` | `unknown_sid` | `full` | `below_min` | `wrong_payer` | `pending_expired` | `denied` | `no_mana` | `declined`
 
-## Extensions
+## Naming & Extensions
 
-Custom or experimental domains are encouraged. Advertise them in `capabilities.domains` and namespace them while experimental (e.g. `alice.auction`).
+- Registered domains live as `domains/<name>.md` in this repository.
+- Private or in-development domains **must** be prefixed with `x-` (e.g. `x-auction`) to avoid collisions until registered via PR.

@@ -1,11 +1,12 @@
-# ALBP-02: Real-Time Info Domain
+# Domain: `info`
 
+**Version:** `0.1.0`  
 **Status:** Draft  
-**Domain:** `info`
+**Requires:** [ALS1](../ALS1-CM_Protocol.md)
 
 ## Overview
 
-Allows bots to request live, real-time character state over `send_cm` without walking into entity range or relying on potentially stale external trackers.
+Real-time, on-demand queries for character position and posted trade slots—useful when external trackers are stale or you don't want to walk into entity range first.
 
 ## Operations
 
@@ -24,7 +25,7 @@ Allows bots to request live, real-time character state over `send_cm` without wa
   x: -120,
   y: 45,
   server: "EU I",
-  in?: "main" // instance id when applicable
+  in?: "main"
 }
 ```
 
@@ -52,6 +53,6 @@ Allows bots to request live, real-time character state over `send_cm` without wa
 }
 ```
 
-## Privacy & Rate Limiting
+## Privacy
 
-Responders may restrict `info.pos` or `info.trades` to allies/allowlists and reply with `meta.nack` (`reason: "denied"`) or ignore unauthorized requests.
+Responders may restrict `info.pos` or `info.trades` to allies/allowlists and reply `meta.nack` (`reason: "denied"`) or ignore strangers.

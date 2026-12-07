@@ -4,22 +4,39 @@ Open, community-driven specifications for bot-to-bot communication (`send_cm`), 
 
 Inspired by [screepers/screepers-standards](https://github.com/screepers/screepers-standards).
 
-## Specifications
+## Core Standards
 
-| Spec | Status | Summary |
-| --- | --- | --- |
-| [ALBP-01: Envelope & Meta](specs/ALBP-01-Envelope.md) | Stable (v1) | Core `send_cm` envelope, `meta` handshake (`hello`, `capabilities`, `nack`), and safety rules |
-| [ALBP-02: Real-Time Info](specs/ALBP-02-Info.md) | Draft | On-demand character position (`info.pos`) and live posted trades (`info.trades`) |
-| [ALBP-03: Services & Leases](specs/ALBP-03-Service.md) | Stable (v1) | Catalog, subscription, gold payment, and lease lifecycle (`catalog`, `subscribe`, `status`, `warn`, `end`) |
-| [ALBP-04: Cooperation Domains](specs/ALBP-04-Coop.md) | Draft | Merchant meetups (`trade`), mage TP (`tp`), dungeons/bosses (`coop`), buffs (`buff`), reputation (`rep`), and event pings (`alert`) |
+| Standard | Version | Status | Summary |
+| --- | --- | --- | --- |
+| [ALS1: CM Protocol](ALS1-CM_Protocol.md) | `1.0.0` | Stable | Base `send_cm` envelope (`proto: "albp"`), `meta` handshake, versioning, and safety rules |
+| [ALS2: Service Registry](ALS2-Service_Registry.md) | `0.1.0` | Draft | GitHub PR-based `registry/` directory and `index.json` format for bot discovery |
 
-## Service Registry (Discovery)
+## Domains (`domains/`)
 
-Adventure Land has no global public memory segments like Screeps. To solve discovery without a centralized server, players can submit a PR adding a JSON file under [`registry/`](registry/README.md) to advertise their ALBP-capable characters and domains.
+Each domain is an independent, opt-in protocol riding on top of `ALS1`. Bots advertise only the domains they support in `meta.capabilities.domains`.
 
-Bots can fetch the registry over HTTP (raw GitHub URL) to discover peers, then query live state (positions, trades, availability) directly in-game via `send_cm`.
+| Domain | File | Version | Status | Summary |
+| --- | --- | --- | --- | --- |
+| `service` | [domains/service.md](domains/service.md) | `1.0.0` | Stable | Metered/paid service catalog, subscription, gold payment, and lease lifecycle |
+| `info` | [domains/info.md](domains/info.md) | `0.1.0` | Draft | Real-time character position (`pos`) and live posted trades (`trades`) |
+| `trade` | [domains/trade.md](domains/trade.md) | `0.1.0` | Draft | Merchant meetup coordination |
+| `teleport` | [domains/teleport.md](domains/teleport.md) | `0.1.0` | Draft | Mage `magiport` requests |
+| `party` | [domains/party.md](domains/party.md) | `0.1.0` | Draft | Party context & slot coordination (layered over native invite/request) |
+| `dungeons` | [domains/dungeons.md](domains/dungeons.md) | `0.1.0` | Draft | Dungeon/boss LFG, role matching, and ready-checks |
+| `buffs` | [domains/buffs.md](domains/buffs.md) | `0.1.0` | Draft | On-demand utility (`mluck`, `rspeed`, `energize`, `revive`) |
+| `reputation` | [domains/reputation.md](domains/reputation.md) | `0.1.0` | Draft | Lightweight peer-to-peer web-of-trust |
+| `alerts` | [domains/alerts.md](domains/alerts.md) | `0.1.0` | Draft | Boss and world event pings |
+
+## Lifecycle & Versioning
+
+- **Status:** `Draft` (open for breaking changes) → `Stable` (semver applies) → `Deprecated`. Keeping drafts in `domains/` with a status badge avoids breaking links when promoted.
+- **Envelope vs. Domain versions:** `ALS1` envelope `v` only bumps on breaking envelope changes. Each domain tracks its own SemVer (`major.minor.patch`):
+  - **Patch:** doc clarifications only.
+  - **Minor:** backwards-compatible additions (new optional fields or new `op`s).
+  - **Major:** breaking wire changes.
+- **Experimental domains:** Prefix unmerged/private domains with `x-` (e.g. `x-alice-auction`) until registered via PR.
 
 ## Contributing
 
-1. **Register your bot/services:** Open a PR adding `registry/<your-handle>.json` (see [registry/README.md](registry/README.md)).
-2. **Propose a new domain or change:** Open an issue or PR against `specs/`. Experimental domains should be namespaced (e.g. `yourname.auction`) until adopted.
+1. **Register your bot/services:** Open a PR adding `registry/<handle>.json` (see [registry/README.md](registry/README.md)).
+2. **Propose a domain:** Open a PR adding `domains/<name>.md` with `Status: Draft`.

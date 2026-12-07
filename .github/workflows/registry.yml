@@ -1,0 +1,60 @@
+name: Validate & Build Service Registry
+
+on:
+  pull_request:
+    paths:
+      - "registry/**"
+  push:
+    branches:
+      - main
+    paths:
+      - "registry/*.json"
+      - "!registry/index.json"
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate manifests & build index.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const dir = "registry";
+            const files = fs.readdirSync(dir)
+              .filter(f => f.endsWith(".json") && f !== "schema.json" && f !== "index.json")
+              .sort();
+
+            const providers = [];
+            for (const file of files) {
+              const data = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+              if (!data.handle || data.proto !== "albp" || data.v !== 1 || !Array.isArray(data.characters)) {
+                throw new Error(`Invalid manifest: ${file}`);
+              }
+              if (file !== `${data.handle}.json`) {
+                throw new Error(`Filename ${file} must match handle "${data.handle}.json"`);
+              }
+              providers.push(data);
+            }
+
+            const index = { generated_at: new Date().toISOString(), providers };
+            fs.writeFileSync(path.join(dir, "index.json"), JSON.stringify(index, null, 2) + "\n");
+            console.log(`Validated ${providers.length} provider(s).`);
+          '
+
+      - name: Commit updated index.json on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add registry/index.json
+          git diff --cached --quiet || git commit -m "chore(registry): rebuild index.json"
+          git push

@@ -7,13 +7,13 @@
     {
       "name": "ExampleMerch",
       "class": "merchant",
-      "domains": ["meta", "info", "trade", "buff"],
+      "domains": ["meta", "info", "trade", "buffs"],
       "notes": "Public mluck and real-time trade slot queries"
     },
     {
       "name": "ExampleMage",
       "class": "mage",
-      "domains": ["meta", "tp", "info"],
+      "domains": ["meta", "teleport", "info"],
       "notes": "Magiport on request"
     }
   ]

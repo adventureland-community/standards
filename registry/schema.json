@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALBP Registry Provider Manifest",
+  "type": "object",
+  "required": ["handle", "proto", "v", "servers", "characters"],
+  "additionalProperties": false,
+  "properties": {
+    "handle": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{2,32}$"
+    },
+    "proto": {
+      "const": "albp"
+    },
+    "v": {
+      "type": "integer",
+      "const": 1
+    },
+    "servers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "domains"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "class": {
+            "type": "string",
+            "enum": ["merchant", "mage", "priest", "warrior", "ranger", "rogue", "paladin"]
+          },
+          "domains": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          },
+          "notes": { "type": "string", "maxLength": 200 }
+        }
+      }
+    }
+  }
+}

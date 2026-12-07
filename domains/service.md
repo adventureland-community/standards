@@ -1,7 +1,8 @@
-# ALBP-03: Services & Leases Domain
+# Domain: `service`
 
-**Status:** Stable (v1)  
-**Domain:** `service`
+**Version:** `1.0.0`  
+**Status:** Stable  
+**Requires:** [ALS1](../ALS1-CM_Protocol.md)
 
 ## Overview
 
