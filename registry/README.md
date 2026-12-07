@@ -1,12 +1,12 @@
 # ALBP Service Registry
 
-This folder acts as a lightweight, PR-managed directory of players and bots that speak ALBP.
+This folder is an **optional**, PR-managed directory of players and bots that speak ALBP.
 
 ## How it works
 
-1. **Providers** open a PR adding `registry/<handle>.json` listing their characters, servers, and supported ALBP domains.
-2. **Bots** fetch `registry/index.json` (or individual files) from raw GitHub at startup/periodically to discover who offers `tp`, `info.trades`, `service`, `coop`, etc.
-3. **Live state** (current position, open trade slots, active service capacity, prices) is always queried in-game via `send_cm` — this registry is only for *discovery*.
+1. **Providers** commit their own `registry/<handle>.json` via PR listing their characters, servers, and supported ALBP domains. Updating later is just editing your own file.
+2. **Bots** fetch `registry/index.json` (or individual files) from raw GitHub at startup/periodically as a discovery hint for who implements what.
+3. **Live `send_cm` is always the source of truth** — bots don't need to be listed here to speak ALBP, and live capabilities (`meta.hello`), positions, trades, and service availability are always queried directly in-game.
 
 ## Manifest Format
 
