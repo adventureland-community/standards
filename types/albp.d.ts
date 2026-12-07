@@ -51,21 +51,39 @@ export interface InfoPosReply extends AlbpEnvelope<"info", "pos"> {
   server: { region: string; id: string };
 }
 
+export type TradeKind = "buy" | "sell" | "swap" | "giveaway";
+
+export type TradeWant =
+  | string
+  | { name: string; level?: number; p?: string; q?: number };
+
 export interface InfoTradeSlot {
   name: string;
-  price: number;
+  rid: string;
+  price?: number;
+  want?: TradeWant;
+  b?: boolean;
+  giveaway?: number;
+  list?: string[];
   level?: number;
   q?: number;
-  b?: boolean;
   p?: string;
+  ps?: string[];
   stat_type?: string;
-  rid?: string;
-  giveaway?: number;
+  expires?: string;
   [key: string]: unknown;
 }
 
+export interface InfoTradesFilter {
+  kind?: TradeKind;
+  item?: string;
+  min_level?: number;
+  max_level?: number;
+  p?: string;
+}
+
 export interface InfoTradesRequest extends AlbpEnvelope<"info", "trades"> {
-  filter?: { kind?: "buy" | "sell" | "giveaway"; item?: string };
+  filter?: InfoTradesFilter;
 }
 
 export interface InfoTradesReply extends AlbpEnvelope<"info", "trades"> {

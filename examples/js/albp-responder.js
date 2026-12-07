@@ -10,10 +10,13 @@ function getTradeSlots(filter) {
   const slots = {};
   for (const [slot, item] of Object.entries(character.slots || {})) {
     if (!slot.startsWith("trade") || !item) continue;
-    const kind = item.giveaway ? "giveaway" : item.b ? "buy" : "sell";
+    const kind = item.giveaway != null ? "giveaway" : item.b ? "buy" : item.want != null ? "swap" : "sell";
     if (filter?.kind && kind !== filter.kind) continue;
     if (filter?.item && item.name !== filter.item) continue;
-    slots[slot] = item; // preserve full native AL trade slot object (p, stat_type, rid, giveaway, etc.)
+    if (filter?.min_level != null && (item.level ?? 0) < filter.min_level) continue;
+    if (filter?.max_level != null && (item.level ?? 0) > filter.max_level) continue;
+    if (filter?.p && item.p !== filter.p) continue;
+    slots[slot] = item; // preserve full native AL TradeItemInfo (rid, price, want, p, stat_type, giveaway, list, etc.)
   }
   return slots;
 }

@@ -36,7 +36,13 @@ Real-time, on-demand queries for character position and posted trade slots—use
 ```js
 {
   proto: "albp", v: 1, domain: "info", op: "trades", id: "2",
-  filter?: { kind?: "buy" | "sell" | "giveaway", item?: string }
+  filter?: {
+    kind?: "buy" | "sell" | "swap" | "giveaway",
+    item?: string,
+    min_level?: number,
+    max_level?: number,
+    p?: string
+  }
 }
 ```
 
@@ -49,12 +55,19 @@ Real-time, on-demand queries for character position and posted trade slots—use
   y: 45,
   slots: {
     trade1: { name: "hpot1", q: 500, price: 200, rid: "ab12" },
-    trade2: { name: "coat", level: 7, p: "shiny", stat_type: "int", price: 5_000_000, b: true, rid: "cd34" }
+    trade2: { name: "coat", level: 7, p: "shiny", stat_type: "int", price: 5_000_000, b: true, rid: "cd34" },
+    trade3: { name: "ringofluck", want: { name: "seashell", q: 100 }, rid: "ef56" }
   }
 }
 ```
 
-Each entry in `slots` should be the full native Adventure Land trade slot object from `character.slots` (preserving `p`, `stat_type`, `rid`, `giveaway`, `level`, `q`, `price`, `b`, etc.).
+Each entry in `slots` should be the full native Adventure Land `TradeItemInfo` object from `character.slots` (`trade1`–`trade48`), preserving `rid`, `price`, `b`, `want`, `giveaway`, `list`, `level`, `q`, `p`, `ps`, `stat_type`, `expires`, etc.
+
+Slot `kind` classification:
+- `"giveaway"`: `item.giveaway != null`
+- `"buy"`: `Boolean(item.b)`
+- `"swap"`: `item.want != null` (item-for-item offer)
+- `"sell"`: otherwise (gold sale)
 
 ## Privacy
 
