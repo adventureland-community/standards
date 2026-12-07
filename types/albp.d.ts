@@ -53,10 +53,15 @@ export interface InfoPosReply extends AlbpEnvelope<"info", "pos"> {
 
 export interface InfoTradeSlot {
   name: string;
+  price: number;
   level?: number;
   q?: number;
-  price: number;
   b?: boolean;
+  p?: string;
+  stat_type?: string;
+  rid?: string;
+  giveaway?: number;
+  [key: string]: unknown;
 }
 
 export interface InfoTradesRequest extends AlbpEnvelope<"info", "trades"> {

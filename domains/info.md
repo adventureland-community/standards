@@ -48,11 +48,13 @@ Real-time, on-demand queries for character position and posted trade slots—use
   x: -120,
   y: 45,
   slots: {
-    trade1: { name: "hpot1", q: 500, price: 200, b: false },
-    trade2: { name: "coat", level: 7, price: 5_000_000, b: true }
+    trade1: { name: "hpot1", q: 500, price: 200, rid: "ab12" },
+    trade2: { name: "coat", level: 7, p: "shiny", stat_type: "int", price: 5_000_000, b: true, rid: "cd34" }
   }
 }
 ```
+
+Each entry in `slots` should be the full native Adventure Land trade slot object from `character.slots` (preserving `p`, `stat_type`, `rid`, `giveaway`, `level`, `q`, `price`, `b`, etc.).
 
 ## Privacy
 

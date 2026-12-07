@@ -13,13 +13,7 @@ function getTradeSlots(filter) {
     if (filter?.side === "buy" && !item.b) continue;
     if (filter?.side === "sell" && item.b) continue;
     if (filter?.item && item.name !== filter.item) continue;
-    slots[slot] = {
-      name: item.name,
-      ...(item.level != null ? { level: item.level } : {}),
-      ...(item.q != null ? { q: item.q } : {}),
-      price: item.price,
-      b: Boolean(item.b),
-    };
+    slots[slot] = item; // preserve full native AL trade slot object (p, stat_type, rid, giveaway, etc.)
   }
   return slots;
 }
