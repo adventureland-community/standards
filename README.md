@@ -1,6 +1,6 @@
 # Adventure Land Community Standards
 
-Open, community-driven specifications for bot-to-bot communication (`send_cm`), service discovery, and player cooperation in [Adventure Land](https://adventure.land/).
+Open, community-driven specifications for bot-to-bot communication (`send_cm`), service discovery, player cooperation, and in-game etiquette in [Adventure Land](https://adventure.land/).
 
 Inspired by [screepers/screepers-standards](https://github.com/screepers/screepers-standards).
 
@@ -10,6 +10,7 @@ Inspired by [screepers/screepers-standards](https://github.com/screepers/screepe
 | --- | --- | --- | --- |
 | [ALS1: CM Protocol](ALS1-CM_Protocol.md) | `0.1.0` | Draft | Base `send_cm` envelope (`proto: "albp"`), `meta` handshake, versioning, and safety rules |
 | [ALS2: Service Registry](ALS2-Service_Registry.md) | `0.1.0` | Draft | GitHub PR-based `registry/` directory and `index.json` format for bot discovery |
+| [ALS3: Bot Etiquette](ALS3-Bot_Etiquette.md) | `0.1.0` | Draft | Shared-world behavioral conventions for being friendly to human players (`etiquette/`) |
 
 ## Domains (`domains/`)
 
@@ -27,6 +28,15 @@ Each domain is an independent, opt-in protocol riding on top of `ALS1`. Bots adv
 | `buffs` | [domains/buffs.md](domains/buffs.md) | `0.1.0` | Draft | On-demand utility (`mluck`, `rspeed`, `energize`, `revive`) |
 | `reputation` | [domains/reputation.md](domains/reputation.md) | `0.1.0` | Draft | Lightweight peer-to-peer web-of-trust |
 | `alerts` | [domains/alerts.md](domains/alerts.md) | `0.1.0` | Draft | Boss and world event pings |
+
+## Etiquette (`etiquette/`)
+
+Independent, opt-in behavioral conventions under [ALS3](ALS3-Bot_Etiquette.md).
+
+| Topic | File | Version | Status | Summary |
+| --- | --- | --- | --- | --- |
+| `merchant-stands` | [etiquette/merchant-stands.md](etiquette/merchant-stands.md) | `0.1.0` | Draft | Stand browsing (`focus`/`xtarget`), human-friendly wait times, opening on focus/target, and stand spacing |
+| `chat` | [etiquette/chat.md](etiquette/chat.md) | `0.1.0` | Draft | Keeping local `say()` clean and using `game_log()` for bot output |
 
 ## Lifecycle & Versioning
 
