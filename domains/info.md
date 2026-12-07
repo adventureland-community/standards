@@ -24,10 +24,11 @@ Real-time, on-demand queries for character position and posted trade slots—use
   map: "main",
   x: -120,
   y: 45,
-  server: "EU I",
-  in?: "main"
+  server: { region: "EU", id: "I" }
 }
 ```
+
+> **Security:** Do **not** include `character.in` (instance ID) in `info.pos` replies—in dungeons/instances, `in` acts as a secret key that allows others to enter your instance.
 
 ### `info.trades` — Live posted trade slots
 

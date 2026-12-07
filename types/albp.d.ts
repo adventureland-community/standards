@@ -48,8 +48,7 @@ export interface InfoPosReply extends AlbpEnvelope<"info", "pos"> {
   map: string;
   x: number;
   y: number;
-  server: string;
-  in?: string;
+  server: { region: string; id: string };
 }
 
 export interface InfoTradeSlot {

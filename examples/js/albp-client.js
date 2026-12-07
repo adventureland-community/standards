@@ -20,7 +20,7 @@ character.on("cm", (e) => {
   if (m.domain === "meta" && m.op === "capabilities") {
     game_log(`[ALBP] ${e.name} supports: ${m.domains.join(", ")}`);
   } else if (m.domain === "info" && m.op === "pos") {
-    game_log(`[ALBP] ${e.name} is at ${m.map} (${m.x}, ${m.y}) on ${m.server}`);
+    game_log(`[ALBP] ${e.name} is at ${m.map} (${m.x}, ${m.y}) on ${m.server.region} ${m.server.id}`);
   } else if (m.domain === "info" && m.op === "trades") {
     game_log(`[ALBP] ${e.name} has ${Object.keys(m.slots || {}).length} trade slot(s)`);
   }

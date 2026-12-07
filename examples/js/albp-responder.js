@@ -65,8 +65,7 @@ character.on("cm", (e) => {
       map: character.map,
       x: Math.round(character.x),
       y: Math.round(character.y),
-      server: `${server.region} ${server.id}`,
-      ...(character.in ? { in: character.in } : {}),
+      server: { region: server.region, id: server.id },
     });
   }
 
