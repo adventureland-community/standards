@@ -39,9 +39,7 @@ Each domain is an independent, opt-in protocol riding on top of `ALS1`. Bots adv
 
 ## Quick Start (Examples & Types)
 
-- **In-game JS (copy-paste into CODE):**
-  - [examples/js/albp-responder.js](examples/js/albp-responder.js) — answers `meta.hello`, `info.pos`, and `info.trades` with per-sender rate limiting.
-  - [examples/js/albp-client.js](examples/js/albp-client.js) — queries ALBP peers and optionally fetches `registry/index.json`.
+- **In-game JS (copy-paste into CODE):** [examples/js/albp.js](examples/js/albp.js) — unified peer client (`createAlbp`) with Promise `request()`, `handle()`, `use(albpInfoDomain)`, auto `meta.capabilities`, rate limiting, and `fetchAlbpRegistry()`.
 - **TypeScript:** [types/albp.d.ts](types/albp.d.ts) — discriminated unions for `ALS1`, domains, and `ALS2` registry manifests.
 
 ## Contributing
